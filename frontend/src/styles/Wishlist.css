@@ -1,0 +1,197 @@
+/* Global Wishlist Improvements */
+.wishlist-page {
+    padding: 3rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    min-height: 80vh;
+}
+
+.wishlist-page h1 {
+    font-size: 2.5rem;
+    margin-bottom: 2.5rem;
+    color: #111;
+    text-align: center;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.wishlist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2.5rem;
+}
+
+.wishlist-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    transition: all 0.3s ease;
+    border: 1px solid #eee;
+}
+
+.wishlist-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+}
+
+.wishlist-card .card-image {
+    position: relative;
+    height: 320px;
+    /* Taller image for aesthetic */
+    background: #f4f4f4;
+    overflow: hidden;
+}
+
+.wishlist-card .card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.wishlist-card:hover .card-image img {
+    transform: scale(1.05);
+}
+
+/* Heart Toggle Button */
+.wishlist-toggle-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(4px);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.wishlist-toggle-btn:hover {
+    background: white;
+    transform: scale(1.1);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+}
+
+.wishlist-toggle-btn:active {
+    transform: scale(0.95);
+}
+
+/* Heart Icon Animation */
+.heart-icon {
+    transition: all 0.3s ease;
+}
+
+.heart-icon.filled {
+    animation: heart-pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes heart-pop {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.3);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.wishlist-card .card-details {
+    padding: 1.5rem;
+    text-align: left;
+    /* Modern Left Align */
+}
+
+.wishlist-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: #222;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.wishlist-card .price {
+    font-weight: 700;
+    color: #111;
+    margin-bottom: 1.2rem;
+    font-size: 1.1rem;
+}
+
+.move-cart-btn {
+    width: 100%;
+    padding: 14px;
+    background: #000;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+}
+
+.move-cart-btn:hover {
+    background: #333;
+    transform: translateY(-2px);
+}
+
+/* Empty State */
+.wishlist-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    text-align: center;
+    color: #666;
+}
+
+.empty-heart {
+    color: #e5e5e5;
+    margin-bottom: 1.5rem;
+}
+
+.wishlist-empty h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #222;
+    font-weight: 700;
+}
+
+.wishlist-empty .cta-btn {
+    background: #000;
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 1.5rem;
+    letter-spacing: 0.5px;
+}
+
+.wishlist-empty .cta-btn:hover {
+    background: #333;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}

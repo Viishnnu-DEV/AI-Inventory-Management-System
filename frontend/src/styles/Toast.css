@@ -1,0 +1,218 @@
+/* Premium Glassmorphism Toast System */
+.toast-container {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    pointer-events: none;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.toast {
+    position: relative;
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    /* Center vertically */
+    gap: 16px;
+    width: 380px;
+    max-width: 90vw;
+    padding: 16px 20px;
+    border-radius: 16px;
+
+    /* Premium Glassmorphism */
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow:
+        0 4px 6px -1px rgba(0, 0, 0, 0.05),
+        0 10px 15px -3px rgba(0, 0, 0, 0.05),
+        0 0 0 1px rgba(0, 0, 0, 0.02);
+
+    overflow: hidden;
+    transform-origin: right center;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dark Mode Support (Optional if app uses it, but looks good by default) */
+@media (prefers-color-scheme: dark) {
+    .toast {
+        background: rgba(30, 30, 30, 0.75);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #fff;
+    }
+
+    .toast-title {
+        color: #fff !important;
+    }
+
+    .toast-message {
+        color: rgba(255, 255, 255, 0.8) !important;
+    }
+
+    .toast-close {
+        color: rgba(255, 255, 255, 0.5) !important;
+    }
+
+    .toast-close:hover {
+        color: #fff !important;
+    }
+}
+
+/* Icon Wrappers */
+.toast-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+/* Type Specific Styles */
+.toast-success .toast-icon-wrapper {
+    background: linear-gradient(135deg, #34D399, #10B981);
+    color: white;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.toast-error .toast-icon-wrapper {
+    background: linear-gradient(135deg, #F87171, #EF4444);
+    color: white;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.toast-warning .toast-icon-wrapper {
+    background: linear-gradient(135deg, #FBBF24, #F59E0B);
+    color: white;
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+.toast-info .toast-icon-wrapper {
+    background: linear-gradient(135deg, #60A5FA, #3B82F6);
+    color: white;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* Content */
+.toast-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.toast-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #111827;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+
+.toast-message {
+    margin: 4px 0 0 0;
+    font-size: 13px;
+    color: #4B5563;
+    line-height: 1.4;
+    font-weight: 400;
+}
+
+/* Close Button */
+.toast-close {
+    background: transparent;
+    border: none;
+    color: #9CA3AF;
+    cursor: pointer;
+    padding: 6px;
+    margin: -6px -6px -6px 0;
+    border-radius: 8px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.toast-close:hover {
+    background: rgba(0, 0, 0, 0.05);
+    color: #374151;
+}
+
+/* Progress Bar */
+.toast-progress-bg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.toast-progress-bar {
+    height: 100%;
+    transition: width 0.01s linear;
+    /* Smooth linear update from JS */
+}
+
+.toast-success .toast-progress-bar {
+    background: #10B981;
+}
+
+.toast-error .toast-progress-bar {
+    background: #EF4444;
+}
+
+.toast-warning .toast-progress-bar {
+    background: #F59E0B;
+}
+
+.toast-info .toast-progress-bar {
+    background: #3B82F6;
+}
+
+
+/* Animations */
+.toast-enter {
+    animation: toastEnter 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.toast-exit {
+    animation: toastExit 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes toastEnter {
+    from {
+        opacity: 0;
+        transform: translateX(20px) scale(0.95);
+        max-height: 0;
+        margin-bottom: 0;
+        padding: 0 20px;
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+        max-height: 150px;
+        /* specific enough */
+        margin-bottom: 12px;
+        padding: 16px 20px;
+    }
+}
+
+@keyframes toastExit {
+    from {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(40px) scale(0.9);
+    }
+}

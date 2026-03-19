@@ -1,0 +1,46 @@
+/* From Uiverse.io by ahmed150up */
+.admin-loader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.admin-loader .bar {
+  width: 7px;
+  height: 18px;
+  margin: 0 9px;
+  border-radius: 10px;
+  animation: admin-loading-bar 1s ease-in-out infinite;
+  background-color: aqua;
+}
+
+.admin-loader .bar:nth-child(1) {
+  animation-delay: 0.01s;
+}
+
+.admin-loader .bar:nth-child(2) {
+  animation-delay: 0.09s;
+}
+
+.admin-loader .bar:nth-child(3) {
+  animation-delay: 0.19s;
+}
+
+.admin-loader .bar:nth-child(4) {
+  animation-delay: 0.29s;
+}
+
+@keyframes admin-loading-bar {
+  0% {
+    transform: scale(1);
+  }
+
+  20% {
+    transform: scale(1, 2.5);
+  }
+
+  40% {
+    transform: scale(1);
+  }
+}

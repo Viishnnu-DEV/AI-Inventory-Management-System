@@ -1,0 +1,150 @@
+/* ===== AUTH PAGES ONLY ===== */
+
+.auth-page {
+  min-height: 100vh;
+
+  /* 🔹 LOCAL BACKGROUND IMAGE */
+  /* 🔹 OLD BACKGROUND IMAGE (Fallback) */
+  background-color: #000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+
+  position: relative;
+  overflow: hidden;
+  /* Prevent scrollbars from video */
+}
+
+/* 🎥 VIDEO BACKGROUND COMPONENT */
+.video-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* 🔹 Dark overlay for readability (On top of video) */
+.auth-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  /* Darken video */
+  z-index: 1;
+}
+
+/* Header */
+.auth-page .main-header {
+  position: absolute;
+  top: 30px;
+  width: 100%;
+  text-align: center;
+  z-index: 2;
+}
+
+.auth-page .brand-title {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: 2px;
+  font-family: "Lobster", sans-serif;
+  color: white;
+}
+
+/* Card */
+.auth-page .auth-container {
+  position: relative;
+  z-index: 2;
+
+  background: rgba(255, 255, 255, 0.15);
+  /* Transparent White */
+  backdrop-filter: blur(15px);
+  /* Blur Effect */
+  -webkit-backdrop-filter: blur(15px);
+  /* Safari Support */
+  width: 340px;
+  padding: 2rem;
+  border-radius: 20px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  /* Subtle Border */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.auth-page h2 {
+  margin-bottom: 1.2rem;
+  text-transform: uppercase;
+}
+
+.auth-page input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 1rem;
+  outline: none;
+  transition: 0.3s;
+}
+
+.auth-page input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.auth-page input:focus {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.auth-page button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  background: white;
+  color: black;
+  font-weight: bold;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.auth-page button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.5);
+  background: #f0f0f0;
+}
+
+.auth-page p {
+  color: white;
+  margin-top: 15px;
+}
+
+.auth-page a,
+.auth-page span {
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: none;
+  transition: 0.3s;
+  border-bottom: 1px solid transparent;
+}
+
+.auth-page a:hover,
+.auth-page span:hover {
+  border-bottom: 1px solid white;
+  opacity: 0.9;
+}
